@@ -1,0 +1,48 @@
+[package]
+name = "osc-5377"
+version = "0.1.0"
+edition = "2021"
+# core::error::Error.
+rust-version = "1.81"
+license = "MIT OR Apache-2.0"
+description = "Reference parser and encoder for OSC 5377, the Terminal Lifecycle and Presence Protocol: a bounded, streaming, no_std scanner and typed messages."
+authors = ["Alakazam Labs"]
+readme = "README.md"
+documentation = "https://docs.rs/osc-5377"
+repository = "https://github.com/AlakazamLabs/osc-5377"
+keywords = ["terminal", "osc", "escape-sequences", "pty", "parser"]
+categories = ["command-line-interface", "parser-implementations", "no-std", "no-std::no-alloc"]
+# The code, the host loop example, the README, the changelog and the
+# licences ship. The conformance vectors (vectors/), the tests that run them,
+# the fuzz workspace and scripts/ stay in the repository. The leading /
+# anchors each pattern at the crate root.
+include = [
+    "/src/",
+    "/examples/host_scan.rs",
+    "/README.md",
+    "/CHANGELOG.md",
+    "/LICENSE-MIT",
+    "/LICENSE-APACHE",
+]
+
+[features]
+default = ["alloc"]
+# Message::to_vec. Nothing else allocates.
+alloc = []
+
+# The host loop example; `cargo test` runs its tests too.
+[[example]]
+name = "host_scan"
+test = true
+required-features = ["alloc"]
+
+# No dependencies. serde_json reads the conformance vectors in the tests.
+[dev-dependencies]
+serde_json = "1"
+
+[package.metadata.docs.rs]
+all-features = true
+
+[lints.rust]
+missing_docs = "deny"
+unsafe_code = "forbid"
